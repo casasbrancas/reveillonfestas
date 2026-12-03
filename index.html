@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réveillon em Búzios | Casas Brancas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, calmo, preciso, como o Guia de Búzios
+   IDEA: um caderno impresso de agenda da virada, com moldura fina
+   PICTURE: fogos em traço fino sobre o horizonte do mar
+   COLOUR/TYPE: branco, cinzas da marca; Josefin Sans fina + Playfair itálico
+   LAYOUT: capa, nota das ceias, índice, cartões em duas colunas desencontradas */
+:root{
+  --paper:#fff;--ink:#545454;--head:#4a4a4a;--soft:#8c8c8c;--hair:#e7e5e1;--mist:#f7f6f3;--sand:#efe9df;
+  --sans:"Josefin Sans","Century Gothic","Futura","Avenir Next",system-ui,sans-serif;
+  --serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --frame:16px;--ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px;background:#fff}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px;border-radius:2px}
+::selection{background:#ece9e3}
+.frame{position:fixed;pointer-events:none;z-index:30;border:1px solid var(--hair);
+  top:calc(var(--frame) + env(safe-area-inset-top,0px));bottom:calc(var(--frame) + env(safe-area-inset-bottom,0px));left:var(--frame);right:var(--frame)}
+.page{padding:0 calc(var(--frame) + 1px)}
+
+header.top{position:relative;display:flex;flex-direction:column;align-items:center;padding:64px 24px 0}
+.mark{text-align:center;text-decoration:none;color:var(--head)}
+.mark b{display:block;font-weight:200;font-size:clamp(26px,3.4vw,34px);letter-spacing:.32em;padding-left:.32em;line-height:1.2}
+.mark small{display:block;font-size:12px;letter-spacing:.3em;padding-left:.3em;color:var(--soft);margin-top:6px}
+.langs{position:absolute;top:calc(var(--frame) + 20px);right:calc(var(--frame) + 24px);display:flex;gap:2px;font-size:12px;letter-spacing:.14em;z-index:5}
+.langs button{color:var(--soft);padding:6px 7px;border-radius:20px;transition:color .3s,background .3s}
+.langs button[aria-pressed="true"]{color:var(--ink);background:var(--mist)}
+
+.cover{text-align:center;padding:72px 24px 0}
+.cover .lead{font-size:clamp(19px,2.3vw,27px);letter-spacing:.04em;margin:0}
+.cover h1{margin:.3em 0 0;font-weight:100;font-size:clamp(60px,13vw,170px);line-height:1;letter-spacing:.08em;padding-left:.08em;color:var(--head);animation:settle 1.8s var(--ease) both}
+.cover .yr{margin:22px 0 0;font-size:15px;letter-spacing:.3em;color:var(--soft)}
+@keyframes settle{from{letter-spacing:.26em;opacity:0}to{letter-spacing:.08em;opacity:1}}
+
+.wide{max-width:1180px;margin:0 auto;padding:0 40px}
+.logo{display:block;width:min(260px,62vw);height:auto}
+.sky{margin:40px auto 0;background:#fff}
+.sky svg{display:block;width:100%;height:auto}
+.sky .burst line{stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
+.sky .burst circle{fill:currentColor}
+.sky .sea path{fill:none;stroke:#c9c4bb;stroke-width:1}
+.sky .hz{stroke:#bdb8af;stroke-width:1}
+.sky .burst{color:var(--head);transform-box:fill-box;transform-origin:center;opacity:0;animation:pop 4.8s var(--ease) infinite}
+.sky .gold{color:#b89b62}
+.sky .trail{stroke:#bdb8af;stroke-width:1;stroke-dasharray:var(--len) var(--len);stroke-dashoffset:var(--len);opacity:0;animation:rise 4.8s ease-out infinite}
+@keyframes pop{0%,18%{opacity:0;transform:scale(.2)}24%{opacity:1}62%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.06)}}
+@keyframes rise{0%{opacity:0;stroke-dashoffset:var(--len)}3%{opacity:1}20%{opacity:1;stroke-dashoffset:0}28%,100%{opacity:0;stroke-dashoffset:0}}
+
+/* ceias de Casas Brancas */
+.ceias{margin-top:90px}
+.ceias-head{max-width:760px;margin:0 auto;text-align:center;padding:0 24px}
+.ceias-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:0;color:var(--head);text-wrap:balance}
+.ceias-head p{margin:20px 0 0;font-size:19px}
+.feature{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:96px}
+.feature.alt .ph{order:2}
+.ph{position:relative;padding-bottom:70px}
+.ph img{height:auto}
+.ph .main{width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block}
+.ph .second{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:8px solid #fff;display:block}
+.ph .second.land{aspect-ratio:3/2;width:60%}
+.feature.alt .ph{padding-bottom:160px}.feature.alt .ph .main{margin-left:auto}.feature.alt .ph .second{right:auto;left:0}
+.feature h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.1;margin:0;color:var(--head)}
+.feature p.body{margin:20px 0 0;hyphens:auto}
+.menu{margin:24px 0 0;padding:0;list-style:none;font-size:15.5px;line-height:1.6}
+.menu li{padding:10px 0 8px;border-top:1px solid var(--hair);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px}
+.menu li:last-child{border-bottom:1px solid var(--hair)}
+.menu b{font-weight:400;font-size:12px;letter-spacing:.14em;color:var(--soft);padding-top:2px}
+.price{margin:22px 0 0;font-size:15px;color:var(--soft);line-height:1.7}
+.price strong{font-weight:400;color:var(--head);font-size:17px}
+.then-box{max-width:820px;margin:130px auto 0;text-align:center;padding:0 24px}
+.then-box .rule{width:36px;height:1px;background:var(--hair);margin:0 auto 40px}
+.then-box h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0;color:var(--head);text-wrap:balance}
+.then-box p{margin:18px 0 0}
+@media (max-width:860px){
+  .feature,.feature.alt{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:72px}
+  .feature.alt .ph{order:0}
+  .ph{padding-bottom:56px}.ph .main{width:80%}
+  .feature.alt .ph{padding-bottom:42%}
+  .menu li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+
+.note-box{max-width:820px;margin:88px auto 0;text-align:center;padding:0 24px}
+.kick{display:inline-block;font-size:13px;letter-spacing:.16em;color:var(--soft);background:var(--mist);border-radius:30px;padding:6px 14px 4px;margin:0 0 22px}
+.note-box h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.2;margin:0;color:var(--head);text-wrap:balance}
+.note-box p{margin:22px 0 0;font-size:19px}
+.note-box .rule{width:36px;height:1px;background:var(--hair);margin:40px auto 0}
+.note-box .then{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--head);margin-top:40px}
+
+.index{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:40px auto 0;max-width:900px;padding:0 24px;font-size:15px}
+.index a{text-decoration:none;color:var(--ink);background:var(--mist);border:1px solid #e2ddd4;padding:9px 18px 7px;border-radius:40px;transition:background .3s}
+.index a:hover{background:#ecebe6}
+
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px 64px;margin-top:96px}
+.places .place:nth-child(even){margin-top:110px}
+.place{border-top:1px solid var(--hair);padding-top:40px}
+.place .where{margin:0;font-size:13px;letter-spacing:.16em;color:var(--soft)}
+.place h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.12;margin:10px 0 0;color:var(--head)}
+.place p.body{margin:20px 0 0;hyphens:auto}
+.flag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--head);background:var(--sand);border-radius:30px;padding:5px 13px 3px}
+.flag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--head);margin-top:-2px}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.tags div{padding:14px 14px 12px 0}
+.tags div+div{padding-left:14px;border-left:1px solid var(--hair)}
+.tags dt{font-size:12px;letter-spacing:.14em;color:var(--soft);margin:0}
+.tags dd{margin:4px 0 0;font-size:15px;line-height:1.4;color:var(--head);font-weight:400}
+.how{margin:26px 0 0;font-size:12px;letter-spacing:.18em;color:var(--soft)}
+.facts{list-style:none;margin:10px 0 0;padding:0;font-size:15.5px;line-height:1.6}
+.facts li{padding:11px 0 9px;border-top:1px solid var(--hair)}
+.facts li:last-child{border-bottom:1px solid var(--hair)}
+.facts strong{font-weight:600;color:var(--head)}
+.small{font-size:14px;color:var(--soft);margin:14px 0 0;line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;border:1px solid #cfcac2;border-radius:40px;padding:10px 18px 8px;font-size:14px;letter-spacing:.06em;color:var(--head);background:#fff;transition:background .25s,color .25s,border-color .25s}
+.btn svg{flex:none;margin-top:-2px}
+.btn .wa{color:#3f8f5f}
+.btn:hover{background:var(--head);color:#fff;border-color:var(--head)}
+.btn:hover svg{color:#fff}
+.btn.dark{background:var(--head);color:#fff;border-color:var(--head)}
+.btn.dark:hover{background:#333}
+.plain{font-size:14px;color:var(--soft);margin:14px 0 0;line-height:1.8}
+.plain span{color:var(--head)}
+
+.disc{max-width:1180px;margin:150px auto 0;padding:0 40px}
+.disc div{background:var(--mist);border-radius:6px;padding:44px 52px;text-align:center}
+.disc p{margin:0;font-size:16.5px;line-height:1.7}
+.disc p+p{margin-top:12px;color:var(--soft);font-size:15px}
+
+footer{text-align:center;padding:130px 24px calc(84px + var(--frame))}
+footer .logo{margin:0 auto 34px;width:min(240px,60vw)}
+footer p{margin:0;color:var(--soft);font-size:15px;line-height:2}
+footer a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--hair)}
+
+html[data-lang="pt"] [class*="l-"]:not(.l-pt),html[data-lang="en"] [class*="l-"]:not(.l-en),html[data-lang="es"] [class*="l-"]:not(.l-es){display:none!important}
+
+@media (max-width:860px){
+  :root{--frame:8px}
+  body{font-size:17px}
+  header.top{padding-top:22px}
+  .langs{position:static;justify-content:center;margin-bottom:22px;order:-1}
+  .cover{padding-top:48px}
+  .wide,.disc{padding:0 20px}
+  .places{grid-template-columns:minmax(0,1fr);gap:72px;margin-top:64px}
+  .places .place:nth-child(even){margin-top:0}
+  .tags{grid-template-columns:minmax(0,1fr)}
+  .tags div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .disc div{padding:32px 24px}
+  .note-box{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover h1,.sky .burst,.sky .trail{animation:none}.sky .burst{opacity:1}.sky .trail{opacity:1;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-tk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 8.5V6.8C3 6.4 3.4 6 3.8 6h16.4c.4 0 .8.4.8.8v1.7a2.5 2.5 0 0 0 0 5v1.7c0 .4-.4.8-.8.8H3.8c-.4 0-.8-.4-.8-.8v-1.7a2.5 2.5 0 0 0 0-5Z" transform="translate(0 1.5)"/><path stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.5 2" d="M15 8v10"/></symbol>
+  <symbol id="i-ml" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<div class="page">
+<header class="top">
+  <div class="langs" role="group" aria-label="Idioma / Language / Idioma">
+    <button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button>
+  </div>
+  <a href="#top"><img class="logo" src="img/logo.png" alt="Casas Brancas Boutique-Hotel &amp; Spa, Búzios, Brasil" width="900" height="230"></a>
+</header>
+
+<main id="top">
+  <section class="cover">
+    <p class="lead"><span class="l-pt" lang="pt">Réveillon em</span><span class="l-en" lang="en">New Year's Eve in</span><span class="l-es" lang="es">Año Nuevo en</span></p>
+    <h1>BÚZIOS</h1>
+    <p class="yr">2026 · 2027</p>
+  </section>
+
+  <div class="wide">
+    <figure class="sky" style="margin-left:0;margin-right:0">
+      <svg id="sky" viewBox="0 0 1100 440" role="img" aria-label="Fogos sobre o mar">
+        <line class="hz" x1="0" y1="330" x2="1100" y2="330"/>
+        <g class="sea">
+          <path d="M60 360 q40 -8 80 0 t80 0"/><path d="M320 372 q30 -6 60 0 t60 0 t60 0"/>
+          <path d="M640 356 q40 -8 80 0 t80 0"/><path d="M880 384 q30 -6 60 0 t60 0"/>
+          <path d="M150 400 q30 -6 60 0 t60 0"/><path d="M520 408 q40 -8 80 0 t80 0 t80 0"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <section class="ceias">
+    <div class="ceias-head">
+      <span class="kick"><span class="l-pt" lang="pt">Em Casas Brancas</span><span class="l-en" lang="en">At Casas Brancas</span><span class="l-es" lang="es">En Casas Brancas</span></span>
+      <h2><span class="l-pt" lang="pt">Ceias intimistas no 74 Restaurant e na 74 Osteria</span><span class="l-en" lang="en">Intimate New Year's Eve dinners at 74 Restaurant and 74 Osteria</span><span class="l-es" lang="es">Cenas íntimas en 74 Restaurant y 74 Osteria</span></h2>
+      <p><span class="l-pt" lang="pt">Duas ceias para receber 2027 à mesa, de perto, com calma e a companhia de quem importa. A gastronomia vem em primeiro lugar, com menus fechados em cinco tempos e música ao vivo em segundo plano.</span><span class="l-en" lang="en">Two dinners to welcome 2027 at the table, up close and unhurried, in the company that matters most. The food comes first, with five-course set menus and live music softly in the background.</span><span class="l-es" lang="es">Dos cenas para recibir 2027 a la mesa, de cerca, con calma y la compañía de quienes importan. La gastronomía es lo principal, con menús cerrados de cinco tiempos y música en vivo de fondo.</span></p>
+    </div>
+
+    <div class="wide">
+      <article class="feature" id="ceia-74">
+        <div class="ph">
+          <img class="main" src="img/74-mesa.jpg" alt="Mesa do 74 Restaurant à noite" loading="lazy" width="933" height="1400">
+          <img class="second land" src="img/74-pratos.jpg" alt="Pratos do 74 Restaurant" loading="lazy" width="1600" height="1066">
+        </div>
+        <div>
+          <span class="kick"><span class="l-pt" lang="pt">31 DE DEZEMBRO</span><span class="l-en" lang="en">DECEMBER 31</span><span class="l-es" lang="es">31 DE DICIEMBRE</span></span>
+          <h3>74 Restaurant</h3>
+          <p class="body"><span class="l-pt" lang="pt">A cozinha autoral do 74 prepara um menu fechado em cinco tempos, servido sob as luzes baixas do salão, com MPB ao vivo ao fundo e uma mesa de doces singela com bem-casados para a meia-noite. A chegada acontece entre 18h e 21h, e a mesa fica reservada durante toda a noite.</span><span class="l-en" lang="en">The 74 kitchen prepares a five-course set menu, served in the softly lit dining room with live Brazilian music in the background and a simple sweets table with bem-casados for midnight. Arrival is between 6 pm and 9 pm, and the table is reserved for the entire evening.</span><span class="l-es" lang="es">La cocina de autor del 74 prepara un menú cerrado de cinco tiempos, servido bajo las luces tenues del salón, con MPB en vivo de fondo y una sencilla mesa de dulces con bem-casados para la medianoche. La llegada es entre las 18 h y las 21 h, y la mesa queda reservada durante toda la noche.</span></p>
+          <ul class="menu">
+            <li><b>AMUSE-BOUCHE</b><span><span class="l-pt" lang="pt">Três amuse-bouches</span><span class="l-en" lang="en">Three amuse-bouches</span><span class="l-es" lang="es">Tres amuse-bouches</span></span></li>
+            <li><b><span class="l-pt" lang="pt">ENTRADA</span><span class="l-en" lang="en">STARTER</span><span class="l-es" lang="es">ENTRADA</span></b><span><span class="l-pt" lang="pt">Empanada de lula e camarão ou burrata</span><span class="l-en" lang="en">Squid and shrimp empanada or burrata</span><span class="l-es" lang="es">Empanada de calamar y camarón o burrata</span></span></li>
+            <li><b><span class="l-pt" lang="pt">PRINCIPAL</span><span class="l-en" lang="en">MAIN</span><span class="l-es" lang="es">PRINCIPAL</span></b><span><span class="l-pt" lang="pt">Peixe com pupunha, arroz meloso de lula ou denver steak</span><span class="l-en" lang="en">Fish with peach palm, creamy squid rice or Denver steak</span><span class="l-es" lang="es">Pescado con pupunha, arroz meloso de calamar o denver steak</span></span></li>
+            <li><b><span class="l-pt" lang="pt">PRÉ-SOBREMESA</span><span class="l-en" lang="en">PRE-DESSERT</span><span class="l-es" lang="es">PRE-POSTRE</span></b><span><span class="l-pt" lang="pt">Sorbet de limão siciliano</span><span class="l-en" lang="en">Lemon sorbet</span><span class="l-es" lang="es">Sorbete de limón siciliano</span></span></li>
+            <li><b><span class="l-pt" lang="pt">SOBREMESA</span><span class="l-en" lang="en">DESSERT</span><span class="l-es" lang="es">POSTRE</span></b><span><span class="l-pt" lang="pt">Chocolate e caramelo</span><span class="l-en" lang="en">Chocolate and caramel</span><span class="l-es" lang="es">Chocolate y caramelo</span></span></li>
+          </ul>
+          <p class="price"><span class="l-pt" lang="pt"><strong>R$ 1.258 por adulto</strong> · R$ 504 por criança de 5 a 12 anos<br>Taxa de serviço inclusa. Bebidas à parte. Não recebemos menores de 5 anos. Pagamento antecipado na reserva.</span><span class="l-en" lang="en"><strong>R$ 1,258 per adult</strong> · R$ 504 per child aged 5 to 12<br>Service charge included. Drinks not included. Children under 5 are not admitted. Full prepayment at booking.</span><span class="l-es" lang="es"><strong>R$ 1.258 por adulto</strong> · R$ 504 por niño de 5 a 12 años<br>Tasa de servicio incluida. Bebidas aparte. No se admiten menores de 5 años. Pago anticipado en la reserva.</span></p>
+          <div class="acts">
+            <a class="btn dark" href="https://wa.me/5522999338862" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-wa"/></svg><span class="l-pt" lang="pt">Consultar disponibilidade</span><span class="l-en" lang="en">Check availability</span><span class="l-es" lang="es">Consultar disponibilidad</span></a>
+            <a class="btn" href="https://conteudo.casasbrancas.com.br/ceia-de-reveillon-74-restaurant-2026" target="_blank" rel="noopener"><span class="l-pt" lang="pt">Página da ceia</span><span class="l-en" lang="en">Dinner page</span><span class="l-es" lang="es">Página de la cena</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature alt" id="ceia-osteria">
+        <div class="ph">
+          <img class="main" src="img/osteria-brinde.jpg" alt="Brinde na 74 Osteria" loading="lazy" width="933" height="1400">
+          <img class="second" src="img/osteria-pratos.jpg" alt="Pratos da 74 Osteria" loading="lazy" width="933" height="1400">
+        </div>
+        <div>
+          <span class="kick"><span class="l-pt" lang="pt">31 DE DEZEMBRO</span><span class="l-en" lang="en">DECEMBER 31</span><span class="l-es" lang="es">31 DE DICIEMBRE</span></span>
+          <h3>74 Osteria</h3>
+          <p class="body"><span class="l-pt" lang="pt">Na Osteria, a virada tem sotaque italiano: massas frescas, forno a lenha e mesas sob a luz amarela, numa ceia em menu fechado que começa com cicchetti e segue sem pressa até a sobremesa. Uma escolha leve para casais, amigos e famílias com crianças.</span><span class="l-en" lang="en">At the Osteria, the countdown speaks Italian: fresh pasta, a wood-fired oven and tables under warm light, in a set menu that opens with cicchetti and moves at an easy pace to dessert. A relaxed choice for couples, friends and families with children.</span><span class="l-es" lang="es">En la Osteria, la medianoche tiene acento italiano: pastas frescas, horno a leña y mesas bajo la luz cálida, en una cena de menú cerrado que empieza con cicchetti y sigue sin prisa hasta el postre. Una opción ligera para parejas, amigos y familias con niños.</span></p>
+          <ul class="menu">
+            <li><b>CICCHETTI</b><span><span class="l-pt" lang="pt">Seleção de cicchetti para começar</span><span class="l-en" lang="en">A selection of cicchetti to begin</span><span class="l-es" lang="es">Selección de cicchetti para empezar</span></span></li>
+            <li><b><span class="l-pt" lang="pt">ENTRADA</span><span class="l-en" lang="en">STARTER</span><span class="l-es" lang="es">ENTRADA</span></b><span><span class="l-pt" lang="pt">Raviolo de gema ou berinjela à parmegiana</span><span class="l-en" lang="en">Egg yolk raviolo or eggplant parmigiana</span><span class="l-es" lang="es">Raviolo de yema o berenjena a la parmesana</span></span></li>
+            <li><b><span class="l-pt" lang="pt">PRINCIPAL</span><span class="l-en" lang="en">MAIN</span><span class="l-es" lang="es">PRINCIPAL</span></b><span><span class="l-pt" lang="pt">Talharim all'amatriciana com polvo, peixe branco com risoto de uvas ou mignon com gnocchi de baroa</span><span class="l-en" lang="en">Tagliolini all'amatriciana with octopus, white fish with grape risotto or filet mignon with mandioquinha gnocchi</span><span class="l-es" lang="es">Tallarín all'amatriciana con pulpo, pescado blanco con risotto de uvas o mignon con gnocchi de mandioquinha</span></span></li>
+            <li><b><span class="l-pt" lang="pt">FINAL</span><span class="l-en" lang="en">TO FINISH</span><span class="l-es" lang="es">FINAL</span></b><span><span class="l-pt" lang="pt">Pré-sobremesa e meringata</span><span class="l-en" lang="en">Pre-dessert and meringata</span><span class="l-es" lang="es">Pre-postre y meringata</span></span></li>
+          </ul>
+          <p class="price"><span class="l-pt" lang="pt"><strong>R$ 874 por adulto</strong> (1º lote) · R$ 350 por criança de 5 a 12 anos<br>Menores de 5 anos não pagam. Taxa de serviço inclusa. Bebidas à parte. Pagamento antecipado na reserva.</span><span class="l-en" lang="en"><strong>R$ 874 per adult</strong> (first release) · R$ 350 per child aged 5 to 12<br>Children under 5 dine free. Service charge included. Drinks not included. Full prepayment at booking.</span><span class="l-es" lang="es"><strong>R$ 874 por adulto</strong> (1.er lote) · R$ 350 por niño de 5 a 12 años<br>Menores de 5 años no pagan. Tasa de servicio incluida. Bebidas aparte. Pago anticipado en la reserva.</span></p>
+          <div class="acts">
+            <a class="btn dark" href="https://wa.me/5522999338862" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-wa"/></svg><span class="l-pt" lang="pt">Consultar disponibilidade</span><span class="l-en" lang="en">Check availability</span><span class="l-es" lang="es">Consultar disponibilidad</span></a>
+            <a class="btn" href="https://conteudo.casasbrancas.com.br/lp-c-pt-ceia-de-reveillon-74-osteria-2026" target="_blank" rel="noopener" data-lp="osteria"><span class="l-pt" lang="pt">Página da ceia</span><span class="l-en" lang="en">Dinner page</span><span class="l-es" lang="es">Página de la cena</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="then-box">
+    <div class="rule"></div>
+    <h2><span class="l-pt" lang="pt">Para quem quer mais agito na virada, indicamos estas festas</span><span class="l-en" lang="en">For a livelier countdown, these are the parties we recommend</span><span class="l-es" lang="es">Para quienes buscan más movimiento en la medianoche, recomendamos estas fiestas</span></h2>
+    <p><span class="l-pt" lang="pt">Uma seleção de celebrações pela cidade, com DJs, música eletrônica e diferentes formatos e horários. Cada uma traz o WhatsApp ou o Instagram para contato e reservas.</span><span class="l-en" lang="en">A selection of celebrations around town, with DJs, electronic music and a range of formats and times. Each one lists a WhatsApp number or Instagram page for contact and bookings.</span><span class="l-es" lang="es">Una selección de celebraciones en la ciudad, con DJs, música electrónica y distintos formatos y horarios. Cada una indica su WhatsApp o Instagram para contacto y reservas.</span></p>
+  </section>
+
+  <nav class="index" aria-label="Festas">
+    <a href="#fishbone">Fishbone</a><a href="#tawa">Tawa Beach Club</a><a href="#xerelete">Xerelete Bar</a><a href="#lagare">La Gare</a><a href="#zendaya">Zendaya Resort</a>
+  </nav>
+
+  <div class="wide">
+    <div class="places">
+
+      <article class="place" id="fishbone">
+        <p class="where"><span class="l-pt" lang="pt">PRAIA DE GERIBÁ</span><span class="l-en" lang="en">GERIBÁ BEACH</span><span class="l-es" lang="es">PLAYA DE GERIBÁ</span></p>
+        <h3>Fishbone</h3>
+        <p class="body">
+          <span class="l-pt" lang="pt">Vários dias de programação, com apresentações de diferentes DJs ao longo da última semana de dezembro de 2026 e dos primeiros dias de 2027.</span>
+          <span class="l-en" lang="en">Several days of events, with sets by different DJs throughout the last week of December 2026 and the first days of 2027.</span>
+          <span class="l-es" lang="es">Varios días de programación, con presentaciones de distintos DJs durante la última semana de diciembre de 2026 y los primeros días de 2027.</span>
+        </p>
+        <dl class="tags">
+          <div><dt><span class="l-pt" lang="pt">QUANDO</span><span class="l-en" lang="en">WHEN</span><span class="l-es" lang="es">CUÁNDO</span></dt><dd><span class="l-pt" lang="pt">Fim de dezembro a início de janeiro</span><span class="l-en" lang="en">Late December to early January</span><span class="l-es" lang="es">Fin de diciembre a inicio de enero</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">FORMATO</span><span class="l-en" lang="en">FORMAT</span><span class="l-es" lang="es">FORMATO</span></dt><dd><span class="l-pt" lang="pt">Semana de festas com DJs</span><span class="l-en" lang="en">A week of DJ parties</span><span class="l-es" lang="es">Semana de fiestas con DJs</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">INGRESSOS</span><span class="l-en" lang="en">TICKETS</span><span class="l-es" lang="es">ENTRADAS</span></dt><dd><span class="l-pt" lang="pt">Somente pelo site</span><span class="l-en" lang="en">Online only</span><span class="l-es" lang="es">Solo por el sitio web</span></dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn dark" href="https://www.ingresse.com/semana-reveillon-gofish-2027/?utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-tk"/></svg><span class="l-pt" lang="pt">Ingressos</span><span class="l-en" lang="en">Tickets</span><span class="l-es" lang="es">Entradas</span></a>
+          <a class="btn" href="https://www.instagram.com/fishbonebuzios/" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-ig"/></svg>Instagram</a>
+        </div>
+      </article>
+
+      <article class="place" id="tawa">
+        <p class="where"><span class="l-pt" lang="pt">PRAIA DA FERRADURA</span><span class="l-en" lang="en">FERRADURA BEACH</span><span class="l-es" lang="es">PLAYA DE FERRADURA</span></p>
+        <h3>Tawa Beach Club</h3>
+        <p class="body">
+          <span class="l-pt" lang="pt">Programação especial na semana do Réveillon e uma festa na noite de 31 de dezembro, com DJs e bandas até o amanhecer, open bar e gastronomia premium à beira do mar da Ferradura.</span>
+          <span class="l-en" lang="en">A special program throughout New Year's week and a party on the night of December 31, with DJs and live bands until sunrise, open bar and premium food by the sea at Ferradura.</span>
+          <span class="l-es" lang="es">Programación especial durante la semana de Año Nuevo y una fiesta la noche del 31 de diciembre, con DJs y bandas hasta el amanecer, barra libre y gastronomía premium frente al mar de Ferradura.</span>
+        </p>
+        <dl class="tags">
+          <div><dt><span class="l-pt" lang="pt">DATA</span><span class="l-en" lang="en">DATE</span><span class="l-es" lang="es">FECHA</span></dt><dd><span class="l-pt" lang="pt">31 de dezembro</span><span class="l-en" lang="en">December 31</span><span class="l-es" lang="es">31 de diciembre</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">HORÁRIO</span><span class="l-en" lang="en">TIME</span><span class="l-es" lang="es">HORARIO</span></dt><dd><span class="l-pt" lang="pt">Das 21h às 6h</span><span class="l-en" lang="en">9 pm to 6 am</span><span class="l-es" lang="es">De 21 h a 6 h</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">IDADE</span><span class="l-en" lang="en">AGE</span><span class="l-es" lang="es">EDAD</span></dt><dd><span class="l-pt" lang="pt">A partir de 18 anos</span><span class="l-en" lang="en">18 and over</span><span class="l-es" lang="es">Desde 18 años</span></dd></div>
+        </dl>
+        <p class="how"><span class="l-pt" lang="pt">ESPAÇOS</span><span class="l-en" lang="en">SEATING</span><span class="l-es" lang="es">ESPACIOS</span></p>
+        <ul class="facts">
+          <li><span class="l-pt" lang="pt"><strong>Camarotes VIP</strong> exclusivos, em área coberta.</span><span class="l-en" lang="en"><strong>VIP boxes</strong>, private and covered.</span><span class="l-es" lang="es"><strong>Palcos VIP</strong> exclusivos, en área cubierta.</span></li>
+          <li><span class="l-pt" lang="pt"><strong>Bistrôs</strong> com plataformas e banquetas, para 2 ou mais pessoas, em área coberta e com atendimento exclusivo de garçons.</span><span class="l-en" lang="en"><strong>Bistro tables</strong> on raised platforms with stools, for 2 or more guests, covered, with dedicated waiter service.</span><span class="l-es" lang="es"><strong>Bistrós</strong> con plataformas y banquetas, para 2 o más personas, en área cubierta y con atención exclusiva de meseros.</span></li>
+          <li><span class="l-pt" lang="pt"><strong>Grama Lounge</strong> com 1 poltrona e 1 cadeira, para grupos de 4 ou mais pessoas, garrafa de espumante cortesia, área coberta e atendimento exclusivo de garçons.</span><span class="l-en" lang="en"><strong>Grama Lounge</strong> with an armchair and a chair, for groups of 4 or more, a complimentary bottle of sparkling wine, covered, with dedicated waiter service.</span><span class="l-es" lang="es"><strong>Grama Lounge</strong> con 1 sillón y 1 silla, para grupos de 4 o más personas, botella de espumante de cortesía, área cubierta y atención exclusiva de meseros.</span></li>
+        </ul>
+        <div class="acts">
+          <a class="btn dark" href="https://wa.me/5522999155915" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn" href="https://ingresse.com/semana-de-reveillon-tawa-beach-2027" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-tk"/></svg><span class="l-pt" lang="pt">Ingressos</span><span class="l-en" lang="en">Tickets</span><span class="l-es" lang="es">Entradas</span></a>
+          <a class="btn" href="https://www.instagram.com/tawabeach/" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-ig"/></svg>Instagram</a>
+        </div>
+        <p class="plain">WhatsApp <span>+55 22 99915-5915</span></p>
+      </article>
+
+      <article class="place" id="xerelete">
+        <p class="where">ORLA BARDOT</p>
+        <h3>Xerelete Bar</h3>
+        <span class="flag"><span class="l-pt" lang="pt">A 4 minutos a pé de Casas Brancas</span><span class="l-en" lang="en">A 4-minute walk from Casas Brancas</span><span class="l-es" lang="es">A 4 minutos a pie de Casas Brancas</span></span>
+        <p class="body">
+          <span class="l-pt" lang="pt">Restaurante de cozinha local à beira-mar, com uma noite de DJ tocando vinil, aperitivo de boas-vindas e uma taça de espumante para o brinde da meia-noite. A cozinha funciona com um menu especial à la carte, e os pratos são cobrados à parte.</span>
+          <span class="l-en" lang="en">A seaside restaurant serving local cooking, hosting an evening with a DJ spinning vinyl, a welcome appetizer and a glass of sparkling wine for the midnight toast. The kitchen offers a special à la carte menu, with dishes charged separately.</span>
+          <span class="l-es" lang="es">Restaurante de cocina local frente al mar, con una noche de DJ tocando vinilos, aperitivo de bienvenida y una copa de espumante para el brindis de medianoche. La cocina ofrece un menú especial a la carta, y los platos se cobran aparte.</span>
+        </p>
+        <dl class="tags">
+          <div><dt><span class="l-pt" lang="pt">DATA</span><span class="l-en" lang="en">DATE</span><span class="l-es" lang="es">FECHA</span></dt><dd><span class="l-pt" lang="pt">31 de dezembro</span><span class="l-en" lang="en">December 31</span><span class="l-es" lang="es">31 de diciembre</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">HORÁRIO</span><span class="l-en" lang="en">TIME</span><span class="l-es" lang="es">HORARIO</span></dt><dd><span class="l-pt" lang="pt">Das 20h à 1h</span><span class="l-en" lang="en">8 pm to 1 am</span><span class="l-es" lang="es">De 20 h a 1 h</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">INGRESSO</span><span class="l-en" lang="en">TICKET</span><span class="l-es" lang="es">ENTRADA</span></dt><dd><span class="l-pt" lang="pt">1º lote: R$ 400 por pessoa</span><span class="l-en" lang="en">First release: R$ 400 per person</span><span class="l-es" lang="es">1.er lote: R$ 400 por persona</span></dd></div>
+        </dl>
+        <p class="small"><span class="l-pt" lang="pt">Valor sujeito a alteração conforme a disponibilidade dos lotes.</span><span class="l-en" lang="en">Price may change as ticket releases sell out.</span><span class="l-es" lang="es">Valor sujeto a cambios según la disponibilidad de los lotes.</span></p>
+        <div class="acts">
+          <a class="btn dark" href="https://wa.me/5522998454052" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn" href="https://www.instagram.com/xereletebuzios/" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-ig"/></svg>Instagram</a>
+        </div>
+        <p class="plain">WhatsApp <span>+55 22 99845-4052</span></p>
+      </article>
+
+      <article class="place" id="lagare">
+        <p class="where"><span class="l-pt" lang="pt">OSSOS · VILA DA SANTA BOUTIQUE HOTEL</span><span class="l-en" lang="en">OSSOS · VILA DA SANTA BOUTIQUE HOTEL</span><span class="l-es" lang="es">OSSOS · VILA DA SANTA BOUTIQUE HOTEL</span></p>
+        <h3>La Gare</h3>
+        <p class="body">
+          <span class="l-pt" lang="pt">No bairro dos Ossos, o restaurante La Gare prepara uma celebração de Réveillon com menu especial e música ao vivo, uma escolha pensada para toda a família.</span>
+          <span class="l-en" lang="en">In the Ossos neighborhood, La Gare restaurant is preparing a New Year's Eve celebration with a special menu and live music, a good choice for the whole family.</span>
+          <span class="l-es" lang="es">En el barrio de Ossos, el restaurante La Gare prepara una celebración de Año Nuevo con menú especial y música en vivo, una opción pensada para toda la familia.</span>
+        </p>
+        <dl class="tags">
+          <div><dt><span class="l-pt" lang="pt">DATA</span><span class="l-en" lang="en">DATE</span><span class="l-es" lang="es">FECHA</span></dt><dd><span class="l-pt" lang="pt">31 de dezembro</span><span class="l-en" lang="en">December 31</span><span class="l-es" lang="es">31 de diciembre</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">FORMATO</span><span class="l-en" lang="en">FORMAT</span><span class="l-es" lang="es">FORMATO</span></dt><dd><span class="l-pt" lang="pt">Menu especial e música ao vivo</span><span class="l-en" lang="en">Special menu and live music</span><span class="l-es" lang="es">Menú especial y música en vivo</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">PERFIL</span><span class="l-en" lang="en">BEST FOR</span><span class="l-es" lang="es">PERFIL</span></dt><dd><span class="l-pt" lang="pt">Toda a família</span><span class="l-en" lang="en">The whole family</span><span class="l-es" lang="es">Toda la familia</span></dd></div>
+        </dl>
+        <p class="small"><span class="l-pt" lang="pt">Programação completa e valores diretamente com o restaurante.</span><span class="l-en" lang="en">Full program and prices available directly from the restaurant.</span><span class="l-es" lang="es">Programación completa y valores directamente con el restaurante.</span></p>
+        <div class="acts">
+          <a class="btn dark" href="https://wa.me/5522998122284" target="_blank" rel="noopener"><svg width="17" height="17"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+        <p class="plain">WhatsApp <span>+55 22 99812-2284</span></p>
+      </article>
+
+      <article class="place" id="zendaya">
+        <p class="where"><span class="l-pt" lang="pt">PRAIA DE MANGUINHOS</span><span class="l-en" lang="en">MANGUINHOS BEACH</span><span class="l-es" lang="es">PLAYA DE MANGUINHOS</span></p>
+        <h3>Zendaya Resort</h3>
+        <p class="body">
+          <span class="l-pt" lang="pt">À beira-mar, na Praia de Manguinhos, uma noite com jantar especial assinado pelo chef Félix Sánchez, música ao vivo e DJ, atrações especiais e queima de fogos sobre o mar à meia-noite.</span>
+          <span class="l-en" lang="en">On the waterfront at Manguinhos Beach, an evening with a special dinner by chef Félix Sánchez, live music and a DJ, special performances and fireworks over the sea at midnight.</span>
+          <span class="l-es" lang="es">Frente al mar, en la Playa de Manguinhos, una noche con cena especial firmada por el chef Félix Sánchez, música en vivo y DJ, atracciones especiales y fuegos artificiales sobre el mar a medianoche.</span>
+        </p>
+        <dl class="tags">
+          <div><dt><span class="l-pt" lang="pt">DATA</span><span class="l-en" lang="en">DATE</span><span class="l-es" lang="es">FECHA</span></dt><dd><span class="l-pt" lang="pt">31 de dezembro</span><span class="l-en" lang="en">December 31</span><span class="l-es" lang="es">31 de diciembre</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">VALOR</span><span class="l-en" lang="en">PRICE</span><span class="l-es" lang="es">VALOR</span></dt><dd><span class="l-pt" lang="pt">R$ 4.950 por adulto</span><span class="l-en" lang="en">R$ 4,950 per adult</span><span class="l-es" lang="es">R$ 4.950 por adulto</span></dd></div>
+          <div><dt><span class="l-pt" lang="pt">ACESSO</span><span class="l-en" lang="en">ACCESS</span><span class="l-es" lang="es">ACCESO</span></dt><dd><span class="l-pt" lang="pt">Lista de espera</span><span class="l-en" lang="en">Waiting list</span><span class="l-es" lang="es">Lista de espera</span></dd></div>
+        </dl>
+        <p class="small"><span class="l-pt" lang="pt">A celebração é prioritariamente exclusiva aos hóspedes do resort. Para convidados externos há uma lista de espera, com participação sujeita à disponibilidade e à confirmação da equipe do Zendaya.</span><span class="l-en" lang="en">The celebration is primarily reserved for resort guests. Outside guests may join a waiting list, subject to availability and confirmation by the Zendaya team.</span><span class="l-es" lang="es">La celebración es prioritariamente exclusiva para los huéspedes del resort. Para invitados externos hay una lista de espera, con participación sujeta a disponibilidad y a la confirmación del equipo de Zendaya.</span></p>
+        <div class="acts">
+          <a class="btn dark" href="mailto:reservas@zendayaresort.com.br"><svg width="17" height="17"><use href="#i-ml"/></svg>E-mail</a>
+        </div>
+        <p class="plain"><span class="l-pt" lang="pt">Telefone</span><span class="l-en" lang="en">Phone</span><span class="l-es" lang="es">Teléfono</span> <span>+55 22 2623-1196</span><br>E-mail <span>reservas@zendayaresort.com.br</span></p>
+      </article>
+
+    </div>
+  </div>
+
+  <section class="disc">
+    <div>
+      <p><span class="l-pt" lang="pt">Informações adicionais, pagamentos e confirmações destes eventos são tratados diretamente com as empresas responsáveis pela organização e pela prestação dos serviços.</span><span class="l-en" lang="en">Further details, payments and confirmations for these events are handled directly with the companies that organize and run them.</span><span class="l-es" lang="es">Información adicional, pagos y confirmaciones de estos eventos se gestionan directamente con las empresas responsables de la organización y de la prestación de los servicios.</span></p>
+      <p><span class="l-pt" lang="pt">Para as ceias em Casas Brancas, nossa equipe está à disposição pelo WhatsApp +55 22 99933-8862.</span><span class="l-en" lang="en">For dinner at Casas Brancas, our team is available on WhatsApp at +55 22 99933-8862.</span><span class="l-es" lang="es">Para las cenas en Casas Brancas, nuestro equipo está a disposición por WhatsApp +55 22 99933-8862.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="#top" aria-label="Casas Brancas"><img class="logo" src="img/logo.png" alt="Casas Brancas Boutique-Hotel &amp; Spa, Búzios, Brasil" width="900" height="230"></a>
+  <p>Armação dos Búzios · RJ</p>
+  <p>WhatsApp <a href="https://wa.me/5522999338862" target="_blank" rel="noopener">+55 22 99933-8862</a></p>
+  <p><a href="mailto:reservas@casasbrancas.com.br">reservas@casasbrancas.com.br</a></p>
+</footer>
+</div>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const sky=document.getElementById('sky');
+  const bursts=[[230,150,68,18,''],[560,96,92,22,'gold'],[860,165,60,16,''],[400,215,40,12,'gold'],[720,230,34,12,'']];
+  bursts.forEach(([cx,cy,r,n,tone],k)=>{
+    const delay=(k*0.95).toFixed(2)+'s';
+    const len=Math.round(330-(cy+r*.3));
+    const t=document.createElementNS(NS,'line');t.setAttribute('class','trail');
+    t.setAttribute('x1',cx);t.setAttribute('y1',330);t.setAttribute('x2',cx);t.setAttribute('y2',Math.round(cy+r*.3));
+    t.style.setProperty('--len',len);t.style.animationDelay=delay;
+    sky.appendChild(t);
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','burst '+tone);g.style.animationDelay=delay;
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2, r0=r*.3, r1=r*(i%2?.8:1);
+      const l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',(cx+Math.cos(a)*r0).toFixed(1));l.setAttribute('y1',(cy+Math.sin(a)*r0).toFixed(1));
+      l.setAttribute('x2',(cx+Math.cos(a)*r1).toFixed(1));l.setAttribute('y2',(cy+Math.sin(a)*r1).toFixed(1));
+      g.appendChild(l);
+      const d=document.createElementNS(NS,'circle');
+      d.setAttribute('cx',(cx+Math.cos(a)*(r1+8)).toFixed(1));d.setAttribute('cy',(cy+Math.sin(a)*(r1+8)).toFixed(1));d.setAttribute('r',1.6);
+      g.appendChild(d);
+    }
+    sky.appendChild(g);
+  });
+  const labels={pt:'Fogos sobre o mar',en:'Fireworks over the sea',es:'Fuegos sobre el mar'};
+  const setLang=l=>{
+    document.documentElement.dataset.lang=l;
+    document.documentElement.lang=l==='pt'?'pt-BR':l;
+    sky.setAttribute('aria-label',labels[l]);
+    const lp=document.querySelector('[data-lp=osteria]');if(lp)lp.href='https://conteudo.casasbrancas.com.br/lp-c-'+l+'-ceia-de-reveillon-74-osteria-2026';
+    document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+    try{localStorage.setItem('cb-lang',l)}catch(e){}
+  };
+  document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let saved=null;try{saved=localStorage.getItem('cb-lang')}catch(e){}
+  if(saved&&labels[saved])setLang(saved);
+}
+</script>
+</body>
+</html>
